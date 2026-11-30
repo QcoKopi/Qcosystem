@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOPI ATLAS — Q.co</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f6;--ink:#1a1a1a;--accent:#8b6f4e;--line:#e6dfd5;--muted:#5c5c5c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}a{color:inherit}nav{border-bottom:1px solid var(--line)}nav div,main,footer div{max-width:1140px;margin:auto;padding:0 24px}nav div{display:flex;align-items:center;justify-content:space-between;min-height:70px}nav a{text-decoration:none}.brand{font:bold 29px Georgia}nav div>a:last-child{font-size:14px;color:var(--muted)}main{padding-top:50px;padding-bottom:60px}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}h1{font-size:clamp(56px,10vw,100px);letter-spacing:-.065em;margin:0}h1 em{color:var(--accent)}h2{font-size:31px;margin:0 0 14px}h3{font-size:22px;margin:0 0 12px}p{margin:0 0 12px}.hero{padding-bottom:30px}.hero p{max-width:660px;color:var(--muted);font-size:18px;margin-top:12px}.label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}.block,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.controls,.cards,.assumptions{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.controls{margin-bottom:18px}.controls label,.assumptions label{font-weight:600;font-size:14px}select,input{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #cfc4b5;border-radius:6px;background:white;color:inherit;font:inherit}button{font:inherit;cursor:pointer}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:26px 0 20px;overflow:auto}.tabs button{white-space:nowrap;border:0;border-bottom:3px solid transparent;background:none;padding:8px 0;color:var(--muted)}.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:700}.big{font: bold 28px Georgia;color:#705438;margin:10px 0}.muted,small{color:var(--muted)}.location{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.location p{margin:0}.table{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}footer{background:#2c2c2c;color:#fff}footer div{padding:22px 24px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:700px){.cards,.controls,.assumptions{grid-template-columns:1fr}main{padding-top:28px}}
+.spaced{margin-top:16px}.fence{position:relative;width:min(100%,340px);aspect-ratio:1;border:2px dashed #8b6f4e;border-radius:50%;margin:20px auto;background:#f7f0e5}.pin{position:absolute;width:8px;height:8px;background:#8b6f4e;border-radius:50%;transform:translate(-50%,-50%)}.pin.center{width:16px;height:16px;left:50%;top:50%;background:#2c2c2c}td input{min-width:108px}td:last-child{white-space:normal}</style>
+<nav><div><a class="brand" href="https://qcoid.com/">Q.co</a><a href="https://qcoid.com/">Kembali ke Q.co ↗</a></div></nav>
+<main>
+<section class="hero"><span class="label">Demo interaktif</span><h1>Kopi <em>Atlas</em></h1><p>Jajaki lokasi kedai kopi, kenali calon pelanggan, dan lihat bagaimana konsep gerai memengaruhi kebutuhan modal dan proyeksi penjualan.</p></section>
+<div class="block">
+<div class="controls">
+<label>Kelurahan<select id="area"></select></label>
+<label>Radius cakupan<select id="radius"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option></select></label>
+<label>Konsep kedai<select id="concept"></select></label>
+<label>Format gerai<select id="format"><option value="kios">Kios</option><option value="ruko" selected>Ruko</option><option value="luar">Lahan terbuka</option></select></label>
+</div>
+<div class="location"><p id="place"></p><a id="maps" target="_blank" rel="noopener noreferrer">Lihat titik di peta ↗</a></div>
+</div>
+<div class="tabs" role="group" aria-label="Bagian analisis"><button data-section="summary" aria-pressed="true">Ringkasan</button><button data-section="competitors" aria-pressed="false">Kompetitor</button><button data-section="menu" aria-pressed="false">Menu &amp; COGS</button><button data-section="forecast" aria-pressed="false">Modal & proyeksi</button></div>
+<p class="muted">Koordinat kelurahan berasal dari GIS KOPI ATLAS. Profil pasar, titik pesaing, harga, dan biaya adalah data simulasi.</p>
+<div id="result" aria-live="polite"></div>
+<noscript>Aktifkan JavaScript untuk menggunakan demo ini.</noscript>
+</main>
+<footer><div>Q.co Ecosystem · Depok, Jawa Barat, Indonesia</div></footer>
+<script>
+const locations = [{"name": "Curug", "district": "Bojongsari", "lat": -6.394372, "lon": 106.732827}, {"name": "Sawangan", "district": "Sawangan", "lat": -6.397227, "lon": 106.755562}, {"name": "Cinere", "district": "Cinere", "lat": -6.336089, "lon": 106.781427}];
+const concepts = [
+  ['Specialty Purist','Peminat kopi dan pelanggan yang ingin mencoba biji baru','Seduhan manual dan espresso dengan pilihan biji yang berganti',28000,35],
+  ['Vibes & Estetika','Pengunjung yang mencari suasana dan tempat berkumpul','Minuman khas dan pastry yang mudah dipesan bersama',27000,38],
+  ['Comfort & Working','Mahasiswa, pekerja lepas, dan pengunjung yang bekerja dari kedai','Meja kerja nyaman dengan paket kopi dan makan siang',24000,34],
+  ['Third Place & Komunitas','Warga sekitar dan komunitas yang ingin punya tempat bertemu rutin','Kopi susu, minuman nonkopi, dan camilan untuk berbagi',25000,35],
+  ['Food-Led','Keluarga dan kelompok yang datang untuk makan bersama','Mulai dari menu makan siang dengan minuman sebagai pelengkap',36000,42],
+  ['Quick & Grab-and-Go','Komuter dan pelanggan yang mengutamakan layanan cepat','Konter pesan-ambil dengan pilihan kopi dan camilan yang ringkas',21000,32]
+];
+const categories = ['Minuman kopi','Minuman nonkopi','Snack','Makanan berat'];
+const templates = [
+ ['Es kopi susu',0,23000,8100],['Americano',0,19000,5300],
+ ['Matcha latte',1,26000,9800],['Teh buah',1,19000,5900],
+ ['Kentang goreng',2,23000,8500],['Roti bakar',2,21000,7400],
+ ['Rice bowl ayam',3,32000,14500],['Nasi goreng',3,30000,13000]
+];
+const formats = {kios:[32,7,5,8,5,4,2,28,65],ruko:[52,18,21,16,11,7,5,28,115],luar:[43,13,15,11,8,6,4,28,85]};
+const targetTypes = [
+ ['Warga sekitar','Bertemu tetangga, kumpul keluarga, dan pesan camilan untuk berbagi.'],
+ ['Mahasiswa & pekerja lepas','Cari tempat belajar, bekerja, atau rapat kecil.'],
+ ['Pekerja & komuter','Cari kopi cepat dibawa atau tempat makan saat istirahat.'],
+ ['Peminat kopi','Datang untuk mencoba biji dan cara seduh baru.']
+];
+const byId = id => document.getElementById(id);
+const area=byId('area'), concept=byId('concept'), format=byId('format'), radius=byId('radius'), result=byId('result');
+const number = value => new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(value);
+const money = value => (value<0?'−':'')+'Rp'+number(Math.abs(value));
+const percentage = value => new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(value)+'%';
+const initialSelections = new Map();
+let section='summary';
+locations.forEach((item,index)=>area.add(new Option(item.name,index)));
+concepts.forEach((item,index)=>concept.add(new Option(item[0],index)));
+concept.value=3;
+
+function state(){
+ const key=[area.value,concept.value,format.value,radius.value].join('/');
+ const location=locations[area.value], limit=Number(radius.value), areaIndex=Number(area.value);
+ const competitors=Array.from({length:24},(_,index)=>{
+   const angle=index*2.39996+areaIndex, distance=.27+index*(.115+areaIndex*.016);
+   const items=templates.filter((_,i)=>(index+i+areaIndex)%4!==0).map(([name,group,price])=>[name,group,price+1000*((index+group+areaIndex)%7-3)]);
+   return {name:'Kedai contoh '+(index+1),distance,east:distance*Math.cos(angle),north:distance*Math.sin(angle),items};
+ }).filter(outlet=>outlet.distance<=limit);
+ const targets=targetTypes.map(([name,reason],index)=>{
+   const basis=[[270,130,185,48],[215,260,210,64],[240,155,275,90]][areaIndex][index];
+   const population=Math.round(basis*Math.pow(limit,1.35));
+   return {name,reason,population,visits:Math.round(population*[1.7,1.8,1.5,1.3][index])};
+ }).sort((a,b)=>b.visits-a.visits);
+ if(!initialSelections.has(key)){
+   const [equipment,build,furniture,staff,rent,stock,other,days,capacity]=formats[format.value];
+   const chosen=Number(concept.value);
+   const shares=[[40,30,10,8,5,5,1,1],[17,8,26,14,15,16,2,2],[22,22,13,8,10,9,10,6],[26,13,13,16,13,12,5,2],[12,8,8,8,8,8,31,17],[40,25,15,9,4,3,3,1]][chosen];
+   initialSelections.set(key,{menu:templates.map(([name,group,price,cost],index)=>({name,group,price,cost,weight:shares[index]})),
+      cash:{equipment:equipment*1e6,build:build*1e6,furniture:furniture*1e6,staff:staff*1e6,rent:rent*1e6,stock:stock*1e6,other:other*1e6,days,capacity,variable:4,ramp:60,growth:5,target:5}});
+ }
+ return {location,limit,competitors,targets,...initialSelections.get(key)};
+}
+
+function menuMetrics(menu){
+ const total=menu.reduce((sum,item)=>sum+item.weight,0);
+ const weighted=(field)=>menu.reduce((sum,item)=>sum+item.weight*item[field],0)/total;
+ return total>0 ? {price:weighted('price'),cost:weighted('cost')} : null;
+}
+
+function render(){
+ const model=state(), {location,limit,competitors,targets,menu,cash}=model;
+ const [conceptName,segment,strategy]=concepts[concept.value];
+ const mix=menuMetrics(menu);
+ const visits=targets.reduce((sum,target)=>sum+target.visits,0);
+ byId('place').textContent=location.name+', '+location.district+' · '+location.lat+', '+location.lon;
+ byId('maps').href='https://www.google.com/maps?q='+location.lat+','+location.lon;
+ if(section==='summary'){
+   result.innerHTML=`<div class="cards">
+     <article class="card"><h3>Ukuran Pasar (TAM &amp; SAM)</h3><div class="big">${mix?money(visits*mix.price):'Menu belum aktif'}</div><p>Pasar terjangkau (SAM) per bulan dari ${number(visits)} kunjungan simulasi dalam radius ${limit} km.</p><p>Pasar acuan pada radius demo maksimum 3 km (TAM) sekitar <strong>${mix?money(Math.round(visits*(3/limit)**1.35)*mix.price):'—'}</strong> per bulan.</p></article>
+     <article class="card"><h3>Target Segmen Utama</h3><p>Dalam skenario lokasi ini, <strong>${targets[0].name}</strong> punya perkiraan kunjungan tertinggi.</p><p>Konsep ${conceptName} menyasar ${segment.toLowerCase()}.</p></article>
+     <article class="card"><h3>Strategi &amp; Konsep Gerai</h3><p>${strategy}.</p><p>Ada ${competitors.length} pesaing contoh dalam cakupan. Bandingkan harga per kategori sebelum mengatur harga dan porsi penjualan di tab Menu &amp; COGS.</p></article>
+     </div><div class="block spaced"><h2>Siapa yang bisa dijangkau?</h2><div class="table"><table><thead><tr><th>Segmen</th><th>Orang/bulan</th><th>Kunjungan/bulan</th><th>Alasan datang</th></tr></thead><tbody>${targets.map(t=>`<tr><th scope="row">${t.name}</th><td>${number(t.population)}</td><td>${number(t.visits)}</td><td>${t.reason}</td></tr>`).join('')}</tbody></table></div></div>`;
+ }else if(section==='competitors'){
+   const markers=competitors.map(o=>`<span class="pin" style="left:${50+o.east/limit*44}%;top:${50-o.north/limit*44}%"></span>`).join('');
+   const prices=categories.map((category,index)=>{
+     const records=competitors.flatMap(o=>o.items.filter(item=>item[1]===index));
+     const average=records.reduce((sum,item)=>sum+item[2],0)/records.length;
+     return `<tr><th scope="row">${category}</th><td>${records.length?money(average):'—'}</td><td>${records.length}</td></tr>`;
+   }).join('');
+   result.innerHTML=`<div class="block"><h2>Kompetitor dalam radius ${limit} km</h2><p>${competitors.length} kedai contoh masuk cakupan.</p><div class="fence" role="img" aria-label="Diagram radius ${limit} km dengan ${competitors.length} kedai contoh"><span class="pin center"></span>${markers}</div><p class="muted">Titik besar adalah lokasi pilihan. Titik kecil menunjukkan posisi relatif kedai simulasi. Utara di atas.</p>
+     <div class="table"><table><thead><tr><th>Grup menu</th><th>Rata-rata harga per menu</th><th>Jumlah harga contoh</th></tr></thead><tbody>${prices}</tbody></table></div>
+     <div class="table"><table><thead><tr><th>Kedai contoh</th><th>Jarak</th><th>${competitors.length>10?'Menu & harga':'Grup menu'}</th></tr></thead><tbody>${competitors.map(o=>`<tr><th scope="row">${o.name}</th><td>${o.distance.toFixed(2)} km</td><td>${competitors.length>10?o.items.map(([name,,price])=>name+' '+money(price)).join(' · '):[...new Set(o.items.map(item=>categories[item[1]]))].join(' · ')}</td></tr>`).join('')}</tbody></table></div></div>`;
+ }else if(section==='menu'){
+   result.innerHTML=`<div class="block"><h2>Menu &amp; COGS</h2><p>Ubah harga jual, biaya per porsi, atau bobot penjualan. Isi bobot 0 untuk mengeluarkan menu dari proyeksi.</p><p id="menuMetrics"></p><div class="table"><table><thead><tr><th>Menu</th><th>Grup</th><th>Harga jual (Rp)</th><th>COGS per porsi (Rp)</th><th>Bobot penjualan</th><th>Margin kotor</th></tr></thead><tbody>${menu.map((item,index)=>`<tr><th scope="row">${item.name}</th><td>${categories[item.group]}</td>${['price','cost','weight'].map((key,i)=>`<td><input aria-label="${item.name} ${['harga jual','COGS','bobot'][i]}" type="number" min="${key==='price'?1:0}" value="${item[key]}" data-field="${key}" data-menu="${index}"></td>`).join('')}<td id="margin-${index}"></td></tr>`).join('')}</tbody></table></div></div>`;
+   showMenu(menu);
+ }else{
+   const fields=[['equipment','Peralatan (Rp)'],['build','Renovasi & instalasi (Rp)'],['furniture','Furnitur (Rp)'],['stock','Stok awal (Rp)'],['other','Modal awal lain (Rp)'],['staff','Gaji per bulan (Rp)'],['rent','Sewa & biaya tetap lain per bulan (Rp)'],['days','Hari buka per bulan',1,31],['capacity','Kapasitas transaksi per hari',1],['variable','Biaya variabel lain (%)',0,100],['ramp','Penjualan bulan pertama (% dari acuan)',0,100],['growth','Pertumbuhan transaksi bulanan (%)',0,100],['target','Target balik modal (bulan)',1,12]];
+   result.innerHTML=`<div class="block"><h2>Modal &amp; proyeksi kas</h2><p>Acuan transaksi mengikuti jangkauan dan jumlah pesaing contoh. Nilai per struk dan COGS mengikuti komposisi menu, dengan asumsi satu porsi per struk.</p><div class="assumptions">${fields.map(([key,label,min=0,max])=>`<label>${label}<input type="number" min="${min}" ${max===undefined?'':'max="'+max+'"'} value="${cash[key]}" data-cash="${key}"></label>`).join('')}</div>
+   <div id="forecast" class="spaced"></div></div>`;
+   showForecast(model);
+ }
+}
+
+function showMenu(menu){
+ const mix=menuMetrics(menu);
+ byId('menuMetrics').textContent=mix?'COGS tertimbang '+percentage(100*mix.cost/mix.price)+' · Harga jual rata-rata '+money(mix.price)+' per porsi.':'Aktifkan setidaknya satu menu untuk menghitung proyeksi.';
+ menu.forEach((item,index)=>byId('margin-'+index).textContent=percentage(100*(1-item.cost/item.price)));
+}
+
+function showForecast({cash,menu,competitors,targets}){
+ const mix=menuMetrics(menu), output=byId('forecast');
+ if(!mix){output.textContent='Aktifkan setidaknya satu menu di tab Menu & COGS.';return;}
+ const investment=cash.equipment+cash.build+cash.furniture+cash.stock+cash.other;
+ const fixed=cash.staff+cash.rent;
+ const demand=Math.round(targets.reduce((sum,t)=>sum+t.visits,0)/(1+competitors.length*.085));
+ const contribution=mix.price*(1-cash.variable/100)-mix.cost;
+ const rows=[];
+ let balance=-investment, payback=null, targetOrders=0;
+ for(let month=1;month<=12;month++){
+  const orders=Math.round(Math.min(demand*cash.ramp/100*(1+cash.growth/100)**(month-1),cash.days*cash.capacity));
+  const operations=orders*contribution-fixed;
+  balance+=operations;
+  if(payback===null&&balance>=0)payback=month;
+  if(month<=cash.target)targetOrders+=orders;
+  rows.push([month,orders,orders*mix.price,orders*mix.cost,operations,balance]);
+ }
+ const gap=Math.max(0,-rows[cash.target-1][5]);
+ const requiredDaily=contribution>0?Math.ceil((fixed+investment/cash.target)/(contribution*cash.days)):null;
+ let strategy='Target tercapai pada skenario ini. Pantau transaksi harian dan margin menu agar kas tetap sesuai proyeksi.';
+ if(gap>0){
+  const extra=contribution>0?Math.ceil(gap/(contribution*cash.target*cash.days)):null;
+  strategy=extra===null?'Perbaiki margin per struk dulu dengan meninjau harga jual, biaya bahan, dan biaya variabel. Tambahan pesanan belum membantu karena tiap pesanan tidak menutup biaya variabelnya.':
+    `Butuh sekitar ${number(extra)} transaksi tambahan per hari secara rata-rata sampai bulan ${cash.target}. Uji paket kopi + snack untuk menaikkan belanja per struk dan arahkan penawaran ke ${targets[0].name.toLowerCase()}.`;
+  if(requiredDaily>cash.capacity)strategy+=' Dengan kapasitas sekarang, target membutuhkan margin lebih tinggi, pengurangan biaya, atau waktu balik modal lebih panjang.';
+  if(targetOrders>0)strategy+=' Jika volume tetap, kebutuhan tambahan margin rata-rata sekitar '+money(gap/targetOrders)+' per struk.';
+ }
+ output.innerHTML=`<div class="cards"><article class="card"><h3>Modal awal</h3><p class="big">${money(investment)}</p><p>Termasuk stok awal ${money(cash.stock)}.</p></article><article class="card"><h3>Balik modal</h3><p class="big">${payback?'Bulan '+payback:'Lewat 12 bulan'}</p><p>Target bulan ${cash.target} · ${gap?'Kekurangan '+money(gap):'tercapai'}</p></article><article class="card"><h3>Target transaksi</h3><p class="big">${requiredDaily===null?'Margin belum positif':number(requiredDaily)+' struk/hari'}</p><p>Rata-rata untuk menutup biaya dan modal pada bulan ${cash.target}. Kapasitas ${cash.capacity} struk/hari.</p></article></div>
+ <div class="block spaced"><h3>Strategi mengejar target</h3><p>${strategy}</p><p class="muted">Acuan ${number(demand)} transaksi/bulan setelah penyesuaian jumlah pesaing. Margin per struk setelah biaya variabel ${money(contribution)}.</p></div>
+ <div class="table"><table><thead><tr><th>Bulan</th><th>Transaksi</th><th>Omzet</th><th>COGS</th><th>Kas operasional</th><th>Kas setelah modal awal</th></tr></thead><tbody>${rows.map(([month,orders,...amounts])=>`<tr><th scope="row">${month}</th><td>${number(orders)}</td>${amounts.map(value=>'<td>'+money(value)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+[area,concept,format,radius].forEach(input=>input.addEventListener('change',render));
+result.addEventListener('input',event=>{
+ const input=event.target;
+ if(input.type!=='number')return;
+ if(!input.validity.valid||!Number.isFinite(input.valueAsNumber)){
+   byId(section==='menu'?'menuMetrics':'forecast').textContent='Isi angka sesuai batas kolom untuk memperbarui hasil.';
+   return;
+ }
+ const model=state();
+ if(input.dataset.menu!==undefined){
+   model.menu[input.dataset.menu][input.dataset.field]=input.valueAsNumber;
+   showMenu(model.menu);
+ }else if(input.dataset.cash){
+   model.cash[input.dataset.cash]=input.valueAsNumber;
+   showForecast(model);
+ }
+});
+document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{
+ section=button.dataset.section;
+ document.querySelectorAll('.tabs button').forEach(item=>item.setAttribute('aria-pressed',item===button));
+ render();
+}));
+render();
+</script>
+</html>
