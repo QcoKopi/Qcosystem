@@ -6,10 +6,37 @@
 <style>
 :root{color-scheme:light;--paper:#faf9f6;--ink:#1a1a1a;--accent:#8b6f4e;--line:#e6dfd5;--muted:#5c5c5c}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}a{color:inherit}nav{border-bottom:1px solid var(--line)}nav div,main,footer div{max-width:1140px;margin:auto;padding:0 24px}nav div{display:flex;align-items:center;justify-content:space-between;min-height:70px}nav a{text-decoration:none}.brand{font:bold 29px Georgia}nav div>a:last-child{font-size:14px;color:var(--muted)}main{padding-top:50px;padding-bottom:60px}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}h1{font-size:clamp(56px,10vw,100px);letter-spacing:-.065em;margin:0}h1 em{color:var(--accent)}h2{font-size:31px;margin:0 0 14px}h3{font-size:22px;margin:0 0 12px}p{margin:0 0 12px}.hero{padding-bottom:30px}.hero p{max-width:660px;color:var(--muted);font-size:18px;margin-top:12px}.label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}.block,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.controls,.cards,.assumptions{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.controls{margin-bottom:18px}.controls label,.assumptions label{font-weight:600;font-size:14px}select,input{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #cfc4b5;border-radius:6px;background:white;color:inherit;font:inherit}button{font:inherit;cursor:pointer}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:26px 0 20px;overflow:auto}.tabs button{white-space:nowrap;border:0;border-bottom:3px solid transparent;background:none;padding:8px 0;color:var(--muted)}.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:700}.big{font: bold 28px Georgia;color:#705438;margin:10px 0}.muted,small{color:var(--muted)}.location{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.location p{margin:0}.table{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}footer{background:#2c2c2c;color:#fff}footer div{padding:22px 24px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:700px){.cards,.controls,.assumptions{grid-template-columns:1fr}main{padding-top:28px}}
-.spaced{margin-top:16px}.fence{position:relative;width:min(100%,340px);aspect-ratio:1;border:2px dashed #8b6f4e;border-radius:50%;margin:20px auto;background:#f7f0e5}.pin{position:absolute;width:8px;height:8px;background:#8b6f4e;border-radius:50%;transform:translate(-50%,-50%)}.pin.center{width:16px;height:16px;left:50%;top:50%;background:#2c2c2c}td input{min-width:108px}td:last-child{white-space:normal}</style>
+.spaced{margin-top:16px}.fence{position:relative;width:min(100%,340px);aspect-ratio:1;border:2px dashed #8b6f4e;border-radius:50%;margin:20px auto;background:#f7f0e5}.pin{position:absolute;width:8px;height:8px;background:#8b6f4e;border-radius:50%;transform:translate(-50%,-50%)}.pin.center{width:16px;height:16px;left:50%;top:50%;background:#2c2c2c}td input{min-width:108px}td:last-child{white-space:normal}
+.consult-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.consult-actions a{display:inline-block;padding:10px 16px;border:1px solid var(--accent);border-radius:8px;font-weight:700;text-decoration:none}
+.consult-actions a:first-child{background:#59442e;color:white;border-color:#59442e}
+.consult-overview{margin-bottom:36px}
+.consult-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:14px;margin:16px 0}
+.consult-grid p{margin-bottom:0}
+</style>
 <nav><div><a class="brand" href="https://qcoid.com/">Q.co</a><a href="https://qcoid.com/">Kembali ke Q.co ↗</a></div></nav>
 <main>
-<section class="hero"><span class="label">Demo interaktif</span><h1>Kopi <em>Atlas</em></h1><p>Jajaki lokasi kedai kopi, kenali calon pelanggan, dan lihat bagaimana konsep gerai memengaruhi kebutuhan modal dan proyeksi penjualan.</p></section>
+<section class="hero">
+  <span class="label">#Qshop Consultant · Q.co</span>
+  <h1>Kopi <em>Atlas</em></h1>
+  <p><strong>Rencanakan pembukaan atau ekspansi kedai kopi sebelum berkomitmen pada lokasi dan modal.</strong></p>
+  <p>KOPI ATLAS adalah alat studi kelayakan dan estimasi biaya yang digunakan Q.co Consultant untuk membantu pemilik usaha dan calon investor menilai potensi lokasi, memilih konsep gerai, dan menyusun rencana investasi berdasarkan asumsi yang bisa ditinjau bersama.</p>
+  <div class="consult-actions">
+    <a href="https://qcoid.com/#kontak">Diskusikan rencana gerai Anda</a>
+    <a href="#demo">Coba simulasi ↓</a>
+  </div>
+</section>
+<section class="consult-overview" aria-labelledby="consult-heading">
+  <h2 id="consult-heading">Fitur dan hasil analisis</h2>
+  <div class="consult-grid">
+    <article class="card"><h3>Potensi lokasi dan pasar</h3><p>Uji kelurahan, radius, dan konsep gerai untuk melihat estimasi ukuran pasar, segmen pelanggan utama, dan rekomendasi konsep untuk lokasi tersebut.</p></article>
+    <article class="card"><h3>Kompetitor dan posisi harga</h3><p>Tinjau kedai dalam radius pilihan, jarak, kelompok menu, dan harga pembanding untuk menentukan posisi harga dan peluang diferensiasi gerai.</p></article>
+    <article class="card"><h3>Menu dan margin</h3><p>Ubah harga jual, biaya bahan per porsi, dan porsi penjualan tiap menu untuk melihat dampaknya pada margin kotor.</p></article>
+    <article class="card"><h3>Modal dan proyeksi usaha</h3><p>Uji format gerai dan asumsi operasional untuk memperkirakan modal awal, omzet bulanan, arus kas, dan waktu pengembalian modal.</p></article>
+  </div>
+  <p>Bawa alamat calon lokasi dan kisaran anggaran Anda. Q.co Consultant membantu meninjau asumsi pasar dan biaya sebelum Anda memutuskan untuk menyewa lokasi atau mengalokasikan modal.</p>
+</section>
+<h2 id="demo">Coba simulasi KOPI ATLAS</h2>
 <div class="block">
 <div class="controls">
 <label>Kelurahan<select id="area"></select></label>
