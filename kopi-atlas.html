@@ -28,13 +28,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-nav{border-bottom:1px solid var(--ink)}
-nav div,main,footer div{max-width:1140px;margin:auto;padding:0 24px}
-nav div{display:flex;align-items:baseline;justify-content:space-between;min-height:64px}
-nav a{text-decoration:none}
-.brand{font:700 24px Georgia,serif;letter-spacing:-.02em}
-nav div>a:last-child{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-main{padding-top:56px;padding-bottom:76px}
+main,footer div{max-width:1140px;margin:auto;padding:0 24px}
+main{padding-top:120px;padding-bottom:76px}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}
 h1{font-size:clamp(38px,5.6vw,62px);letter-spacing:-.03em;margin:0}
 h1 em{color:var(--accent)}
@@ -119,102 +114,161 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .steps h3{grid-column:2}
 .steps p{grid-column:2}
 }
-@media(max-width:700px){.cards,.controls,.assumptions{grid-template-columns:1fr}main{padding-top:32px}}
+@media(max-width:700px){.cards,.controls,.assumptions{grid-template-columns:1fr}main{padding-top:96px}}
+.lang-switch{display:flex;border:1px solid var(--ink);font-size:11px;font-weight:700;letter-spacing:.08em;cursor:pointer;user-select:none}
+.lang-switch span{padding:5px 9px;color:var(--muted)}
+.lang-switch span.active{background:var(--ink);color:#fff}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(251,250,247,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--ink)}
+.nav-wrap{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font:700 24px Georgia,serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.nav-links a.active{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.nav-links a.nav-cta{font-size:.78rem;font-weight:700;color:var(--ink);padding:6px 14px;border:1px solid var(--ink);text-decoration:none}
+.nav-links a.nav-cta:hover{background:var(--ink);color:#fff}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;font-size:1.4rem}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--paper);z-index:999;padding:24px;flex-direction:column;gap:8px;overflow:auto}
+.mobile-menu.active{display:flex}
+.mobile-menu a{font-size:1.05rem;font-weight:500;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lang-switch-mobile{display:flex;border:1px solid var(--ink);font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer;user-select:none;width:fit-content;margin-bottom:14px}
+.lang-switch-mobile span{padding:6px 12px;color:var(--muted)}
+.lang-switch-mobile span.active{background:var(--ink);color:#fff}
+@media(max-width:900px){.nav-links{display:none}.nav-toggle{display:block}}
 </style>
-<nav><div><a class="brand" href="https://qcoid.com/">Q.co</a><a href="https://qcoid.com/">Kembali ke Q.co ↗</a></div></nav>
+<nav class="nav"><div class="nav-wrap">
+  <a href="index.html" class="nav-logo">Q.co</a>
+  <div class="nav-links">
+    <a href="coffee-lab.html" data-id="Q.co Lab" data-en="Q.co Lab">Q.co Lab</a>
+    <a href="roasting.html" data-id="Q.co Roasting" data-en="Q.co Roasting">Q.co Roasting</a>
+    <a href="kemari-coffee-academy.html" data-id="Kemari Academy" data-en="Kemari Academy">Kemari Academy</a>
+    <a href="qbridge.html" data-id="QBridge" data-en="QBridge">QBridge</a>
+    <a href="kopi-atlas.html" class="active" data-id="#Qshop Consultant" data-en="#Qshop Consultant">#Qshop Consultant</a>
+    <a href="qaffiliator.html" data-id="QAffiliator" data-en="QAffiliator">QAffiliator</a>
+    <a href="https://blog.qcoid.com/" target="_blank" data-id="Blog" data-en="Blog" rel="noopener noreferrer">Blog</a>
+    <a href="index.html#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+    <div class="lang-switch" onclick="toggleLang()"><span class="active" id="lang-id">ID</span><span id="lang-en">EN</span></div>
+    <a href="investors.html" class="nav-cta" data-id="Investor" data-en="Investor">Investor</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleMobile()" aria-label="Menu">☰</button>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="lang-switch-mobile" onclick="toggleLang()"><span class="active" id="lang-id-m">ID</span><span id="lang-en-m">EN</span></div>
+  <a href="coffee-lab.html" data-id="Q.co Lab" data-en="Q.co Lab">Q.co Lab</a>
+  <a href="roasting.html" data-id="Q.co Roasting" data-en="Q.co Roasting">Q.co Roasting</a>
+  <a href="kemari-coffee-academy.html" data-id="Kemari Academy" data-en="Kemari Academy">Kemari Academy</a>
+  <a href="qbridge.html" data-id="QBridge" data-en="QBridge">QBridge</a>
+  <a href="kopi-atlas.html" data-id="#Qshop Consultant" data-en="#Qshop Consultant">#Qshop Consultant</a>
+  <a href="qaffiliator.html" data-id="QAffiliator" data-en="QAffiliator">QAffiliator</a>
+  <a href="https://blog.qcoid.com/" target="_blank" data-id="Blog" data-en="Blog" rel="noopener noreferrer">Blog</a>
+  <a href="index.html#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+  <a href="investors.html" data-id="Investor Portal" data-en="Investor Portal">Investor Portal</a>
+</div>
 <main>
 <section class="hero">
   <span class="label">#Qshop Consultant · Q.co</span>
-  <h1>Kedai kopi yang sehat dimulai dari <em>riset,</em> bukan tebakan.</h1>
-  <p><strong>Kami membantu Anda membuka kedai kopi dengan studi kelayakan yang terukur — dan membantu kedai yang sudah berjalan mengevaluasi serta memperbaiki kinerjanya.</strong></p>
-  <p>Praktik konsultasi Q.co dijalankan oleh konsultan dengan 10+ tahun pengalaman di industri kopi dan 25+ tahun di industri riset pasar. Setiap rekomendasi ditopang instrumen analisis internal kami, KOPI ATLAS.</p>
-  <p class="creds"><b>10+ tahun</b> industri kopi &nbsp;·&nbsp; <b>25+ tahun</b> riset pasar &nbsp;·&nbsp; didukung <b>KOPI ATLAS</b></p>
+  <h1><span data-id="Kedai kopi yang sehat dimulai dari" data-en="A healthy coffee shop starts with">Kedai kopi yang sehat dimulai dari</span> <em data-id="riset," data-en="research,">riset,</em> <span data-id="bukan tebakan." data-en="not guesswork.">bukan tebakan.</span></h1>
+  <p><strong data-id="Kami membantu Anda membuka kedai kopi dengan studi kelayakan yang terukur — dan membantu kedai yang sudah berjalan mengevaluasi serta memperbaiki kinerjanya." data-en="We help you open a coffee shop on a measured feasibility study — and help shops already running evaluate and improve their performance.">Kami membantu Anda membuka kedai kopi dengan studi kelayakan yang terukur — dan membantu kedai yang sudah berjalan mengevaluasi serta memperbaiki kinerjanya.</strong></p>
+  <p data-id="Praktik konsultasi Q.co dijalankan oleh konsultan dengan 10+ tahun pengalaman di industri kopi dan 25+ tahun di industri riset pasar. Setiap rekomendasi ditopang instrumen analisis internal kami, KOPI ATLAS." data-en="Q.co's consulting practice is led by a consultant with 10+ years in the coffee industry and 25+ years in market research. Every recommendation is backed by our in-house analytics instrument, KOPI ATLAS.">Praktik konsultasi Q.co dijalankan oleh konsultan dengan 10+ tahun pengalaman di industri kopi dan 25+ tahun di industri riset pasar. Setiap rekomendasi ditopang instrumen analisis internal kami, KOPI ATLAS.</p>
+  <p class="creds"><b data-id="10+ tahun" data-en="10+ years">10+ tahun</b> <span data-id="industri kopi" data-en="coffee industry">industri kopi</span> &nbsp;·&nbsp; <b data-id="25+ tahun" data-en="25+ years">25+ tahun</b> <span data-id="riset pasar" data-en="market research">riset pasar</span> &nbsp;·&nbsp; <span data-id="didukung" data-en="powered by">didukung</span> <b>KOPI ATLAS</b></p>
   <div class="consult-actions">
-    <a href="https://qcoid.com/#kontak">Diskusi awal — gratis 30 menit</a>
-    <a href="#layanan">Lihat cara kami membantu ↓</a>
+    <a href="https://qcoid.com/#kontak" data-id="Diskusi awal — gratis 30 menit" data-en="Intro call — free 30 minutes">Diskusi awal — gratis 30 menit</a>
+    <a href="#layanan" data-id="Lihat cara kami membantu ↓" data-en="See how we help ↓">Lihat cara kami membantu ↓</a>
   </div>
 </section>
 <section class="band" aria-label="Latar belakang konsultan">
-  <div><b>10+ tahun</b><span>Di industri kopi — dari roasting dan operasional bar hingga pasokan biji dan komunitas kedai.</span></div>
-  <div><b>25+ tahun</b><span>Di industri riset pasar — membaca konsumen, kompetitor, dan kelayakan investasi dengan metodologi yang teruji.</span></div>
-  <div><b>KOPI ATLAS</b><span>Platform analisis internal: pemetaan pasar berbasis GIS, estimasi TAM–SAM, dan simulasi modal hingga balik modal.</span></div>
+  <div><b data-id="10+ tahun" data-en="10+ years">10+ tahun</b><span data-id="Di industri kopi — dari roasting dan operasional bar hingga pasokan biji dan komunitas kedai." data-en="In coffee — from roasting and bar operations to bean sourcing and the café community.">Di industri kopi — dari roasting dan operasional bar hingga pasokan biji dan komunitas kedai.</span></div>
+  <div><b data-id="25+ tahun" data-en="25+ years">25+ tahun</b><span data-id="Di industri riset pasar — membaca konsumen, kompetitor, dan kelayakan investasi dengan metodologi yang teruji." data-en="In market research — reading consumers, competitors, and investment feasibility with proven methodology.">Di industri riset pasar — membaca konsumen, kompetitor, dan kelayakan investasi dengan metodologi yang teruji.</span></div>
+  <div><b>KOPI ATLAS</b><span data-id="Platform analisis internal: pemetaan pasar berbasis GIS, estimasi TAM–SAM, dan simulasi modal hingga balik modal." data-en="Our in-house analytics platform: GIS-based market mapping, TAM–SAM estimation, and capital simulation through payback.">Platform analisis internal: pemetaan pasar berbasis GIS, estimasi TAM–SAM, dan simulasi modal hingga balik modal.</span></div>
 </section>
 <section id="layanan">
-  <h2>Mulai dari mana Anda?</h2>
-  <p>Dua keadaan yang berbeda, satu pendekatan yang sama: data dulu, baru keputusan.</p>
+  <h2 data-id="Mulai dari mana Anda?" data-en="Where are you starting from?">Mulai dari mana Anda?</h2>
+  <p data-id="Dua keadaan yang berbeda, satu pendekatan yang sama: data dulu, baru keputusan." data-en="Two different situations, one shared approach: data first, then decisions.">Dua keadaan yang berbeda, satu pendekatan yang sama: data dulu, baru keputusan.</p>
   <div class="path-grid">
     <article class="card path">
       <span class="num">01</span>
-      <h3>Anda berencana membuka kedai</h3>
-      <p class="who">Untuk calon pemilik, investor, dan pemilik yang membuka cabang baru.</p>
+      <h3 data-id="Anda berencana membuka kedai" data-en="You're planning to open a coffee shop">Anda berencana membuka kedai</h3>
+      <p class="who" data-id="Untuk calon pemilik, investor, dan pemilik yang membuka cabang baru." data-en="For aspiring owners, investors, and owners opening a new outlet.">Untuk calon pemilik, investor, dan pemilik yang membuka cabang baru.</p>
       <ul>
-        <li>Studi kelayakan lokasi dan estimasi ukuran pasar</li>
-        <li>Pemilihan konsep, segmen sasaran, dan posisi harga</li>
-        <li>Struktur menu, COGS, dan margin</li>
-        <li>Estimasi modal, proyeksi omzet, dan target balik modal</li>
-        <li>Rekomendasi format gerai, peralatan, dan alur kerja bar</li>
+        <li data-id="Studi kelayakan lokasi dan estimasi ukuran pasar" data-en="Location feasibility study and market-size estimation">Studi kelayakan lokasi dan estimasi ukuran pasar</li>
+        <li data-id="Pemilihan konsep, segmen sasaran, dan posisi harga" data-en="Concept, target segment, and price positioning">Pemilihan konsep, segmen sasaran, dan posisi harga</li>
+        <li data-id="Struktur menu, COGS, dan margin" data-en="Menu structure, COGS, and margins">Struktur menu, COGS, dan margin</li>
+        <li data-id="Estimasi modal, proyeksi omzet, dan target balik modal" data-en="Capital estimate, revenue projection, and payback target">Estimasi modal, proyeksi omzet, dan target balik modal</li>
+        <li data-id="Rekomendasi format gerai, peralatan, dan alur kerja bar" data-en="Outlet format, equipment, and bar workflow recommendations">Rekomendasi format gerai, peralatan, dan alur kerja bar</li>
       </ul>
     </article>
     <article class="card path">
       <span class="num">02</span>
-      <h3>Anda ingin mengevaluasi kedai yang berjalan</h3>
-      <p class="who">Untuk pemilik yang menghadapi omzet stagnan, margin tipis, atau layanan yang tidak konsisten.</p>
+      <h3 data-id="Anda ingin mengevaluasi kedai yang berjalan" data-en="You want to evaluate a running shop">Anda ingin mengevaluasi kedai yang berjalan</h3>
+      <p class="who" data-id="Untuk pemilik yang menghadapi omzet stagnan, margin tipis, atau layanan yang tidak konsisten." data-en="For owners facing flat revenue, thin margins, or inconsistent service.">Untuk pemilik yang menghadapi omzet stagnan, margin tipis, atau layanan yang tidak konsisten.</p>
       <ul>
-        <li>Audit operasional, struktur biaya, dan arus kas</li>
-        <li>Review harga jual, COGS, dan komposisi menu</li>
-        <li>Pemetaan kompetitor dan posisi harga di sekitar kedai Anda</li>
-        <li>Diagnosis akar masalah dan rencana aksi berurutan prioritas</li>
-        <li>Pendampingan implementasi sampai indikator membaik</li>
+        <li data-id="Audit operasional, struktur biaya, dan arus kas" data-en="Operations, cost-structure, and cash-flow audit">Audit operasional, struktur biaya, dan arus kas</li>
+        <li data-id="Review harga jual, COGS, dan komposisi menu" data-en="Pricing, COGS, and menu-mix review">Review harga jual, COGS, dan komposisi menu</li>
+        <li data-id="Pemetaan kompetitor dan posisi harga di sekitar kedai Anda" data-en="Competitor mapping and price positioning around your shop">Pemetaan kompetitor dan posisi harga di sekitar kedai Anda</li>
+        <li data-id="Diagnosis akar masalah dan rencana aksi berurutan prioritas" data-en="Root-cause diagnosis and a prioritised action plan">Diagnosis akar masalah dan rencana aksi berurutan prioritas</li>
+        <li data-id="Pendampingan implementasi sampai indikator membaik" data-en="Implementation support until the metrics improve">Pendampingan implementasi sampai indikator membaik</li>
       </ul>
     </article>
   </div>
 </section>
 <section class="section-gap">
-  <h2>Cara kerja</h2>
+  <h2 data-id="Cara kerja" data-en="How we work">Cara kerja</h2>
   <ol class="steps">
-    <li><b>01</b><h3>Diskusi awal</h3><p>30 menit, tanpa biaya. Ceritakan rencana atau kondisi kedai Anda — kami katakan dengan jujur apakah kami pihak yang tepat untuk membantu.</p></li>
-    <li><b>02</b><h3>Analisis</h3><p>Riset lokasi, kompetitor, dan angka menggunakan KOPI ATLAS serta instrumen riset pasar. Setiap asumsi terbuka untuk Anda periksa.</p></li>
-    <li><b>03</b><h3>Rekomendasi</h3><p>Proposal tertulis berisi temuan, opsi, estimasi biaya, dan rencana aksi berurutan — bukan sekadar presentasi.</p></li>
-    <li><b>04</b><h3>Pendampingan</h3><p>Implementasi bersama tim Anda sampai indikator yang disepakati bergerak.</p></li>
+    <li><b>01</b><h3 data-id="Diskusi awal" data-en="Intro call">Diskusi awal</h3><p data-id="30 menit, tanpa biaya. Ceritakan rencana atau kondisi kedai Anda — kami katakan dengan jujur apakah kami pihak yang tepat untuk membantu." data-en="30 minutes, free of charge. Tell us your plan or your shop's condition — we'll say honestly whether we're the right fit.">30 menit, tanpa biaya. Ceritakan rencana atau kondisi kedai Anda — kami katakan dengan jujur apakah kami pihak yang tepat untuk membantu.</p></li>
+    <li><b>02</b><h3 data-id="Analisis" data-en="Analysis">Analisis</h3><p data-id="Riset lokasi, kompetitor, dan angka menggunakan KOPI ATLAS serta instrumen riset pasar. Setiap asumsi terbuka untuk Anda periksa." data-en="Location, competitor, and numbers research using KOPI ATLAS plus market-research instruments. Every assumption is open for you to inspect.">Riset lokasi, kompetitor, dan angka menggunakan KOPI ATLAS serta instrumen riset pasar. Setiap asumsi terbuka untuk Anda periksa.</p></li>
+    <li><b>03</b><h3 data-id="Rekomendasi" data-en="Recommendations">Rekomendasi</h3><p data-id="Proposal tertulis berisi temuan, opsi, estimasi biaya, dan rencana aksi berurutan — bukan sekadar presentasi." data-en="A written proposal with findings, options, cost estimates, and a sequenced action plan — not just a slide deck.">Proposal tertulis berisi temuan, opsi, estimasi biaya, dan rencana aksi berurutan — bukan sekadar presentasi.</p></li>
+    <li><b>04</b><h3 data-id="Pendampingan" data-en="Implementation support">Pendampingan</h3><p data-id="Implementasi bersama tim Anda sampai indikator yang disepakati bergerak." data-en="Implementation alongside your team until the agreed metrics move.">Implementasi bersama tim Anda sampai indikator yang disepakati bergerak.</p></li>
   </ol>
 </section>
 <section class="section-gap" id="demo">
-  <h2>KOPI ATLAS — tools di balik analisis kami</h2>
-  <p>Salah satu instrumen yang kami pakai di lapangan: memetakan pasar kelurahan, membaca pesaing dalam radius tertentu, dan mensimulasikan modal hingga proyeksi balik modal dalam satu model yang bisa ditinjau bersama.</p>
-  <p class="tool-note">Simulasi di bawah ini adalah versi demo dengan data contoh. Pada proyek nyata, angkanya digantikan data lapangan dari lokasi Anda.</p>
+  <h2 data-id="KOPI ATLAS — tools di balik analisis kami" data-en="KOPI ATLAS — the tool behind our analysis">KOPI ATLAS — tools di balik analisis kami</h2>
+  <p data-id="Salah satu instrumen yang kami pakai di lapangan: memetakan pasar kelurahan, membaca pesaing dalam radius tertentu, dan mensimulasikan modal hingga proyeksi balik modal dalam satu model yang bisa ditinjau bersama." data-en="One of the instruments we use in the field: mapping subdistrict markets, reading competitors within a given radius, and simulating capital through payback in a single model you can review.">Salah satu instrumen yang kami pakai di lapangan: memetakan pasar kelurahan, membaca pesaing dalam radius tertentu, dan mensimulasikan modal hingga proyeksi balik modal dalam satu model yang bisa ditinjau bersama.</p>
+  <p class="tool-note" data-id="Simulasi di bawah ini adalah versi demo dengan data contoh. Pada proyek nyata, angkanya digantikan data lapangan dari lokasi Anda." data-en="The simulation below is a demo with sample data. In a real engagement, the figures are replaced by field data from your location.">Simulasi di bawah ini adalah versi demo dengan data contoh. Pada proyek nyata, angkanya digantikan data lapangan dari lokasi Anda.</p>
 </section>
 <div class="block">
 <div class="controls">
-<label>Kelurahan<select id="area"></select></label>
-<label>Radius cakupan<select id="radius"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option></select></label>
-<label>Konsep kedai<select id="concept"></select></label>
-<label>Format gerai<select id="format"><option value="kios">Kios</option><option value="ruko" selected>Ruko</option><option value="luar">Lahan terbuka</option></select></label>
+<label><span data-id="Kelurahan" data-en="Subdistrict">Kelurahan</span><select id="area"></select></label>
+<label><span data-id="Radius cakupan" data-en="Coverage radius">Radius cakupan</span><select id="radius"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option></select></label>
+<label><span data-id="Konsep kedai" data-en="Shop concept">Konsep kedai</span><select id="concept"></select></label>
+<label><span data-id="Format gerai" data-en="Outlet format">Format gerai</span><select id="format"><option value="kios" data-id="Kios" data-en="Kiosk">Kios</option><option value="ruko" selected data-id="Ruko" data-en="Shophouse">Ruko</option><option value="luar" data-id="Lahan terbuka" data-en="Open lot">Lahan terbuka</option></select></label>
 </div>
-<div class="location"><p id="place"></p><a id="maps" target="_blank" rel="noopener noreferrer">Lihat titik di peta ↗</a></div>
+<div class="location"><p id="place"></p><a id="maps" target="_blank" rel="noopener noreferrer" data-id="Lihat titik di peta ↗" data-en="View the point on the map ↗">Lihat titik di peta ↗</a></div>
 </div>
-<div class="tabs" role="group" aria-label="Bagian analisis"><button data-section="summary" aria-pressed="true">Ringkasan</button><button data-section="competitors" aria-pressed="false">Kompetitor</button><button data-section="menu" aria-pressed="false">Menu &amp; COGS</button><button data-section="forecast" aria-pressed="false">Modal & proyeksi</button></div>
-<p class="muted">Koordinat kelurahan berasal dari GIS KOPI ATLAS. Profil pasar, titik pesaing, harga, dan biaya adalah data simulasi.</p>
+<div class="tabs" role="group" aria-label="Bagian analisis"><button data-section="summary" aria-pressed="true" data-id="Ringkasan" data-en="Summary">Ringkasan</button><button data-section="competitors" aria-pressed="false" data-id="Kompetitor" data-en="Competitors">Kompetitor</button><button data-section="menu" aria-pressed="false">Menu &amp; COGS</button><button data-section="forecast" aria-pressed="false" data-id="Modal & proyeksi" data-en="Capital & forecast">Modal & proyeksi</button></div>
+<p class="muted" data-id="Koordinat kelurahan berasal dari GIS KOPI ATLAS. Profil pasar, titik pesaing, harga, dan biaya adalah data simulasi." data-en="Subdistrict coordinates come from KOPI ATLAS GIS. Market profile, competitor points, prices, and costs are simulated data.">Koordinat kelurahan berasal dari GIS KOPI ATLAS. Profil pasar, titik pesaing, harga, dan biaya adalah data simulasi.</p>
 <div id="result" aria-live="polite"></div>
-<noscript>Aktifkan JavaScript untuk menggunakan demo ini.</noscript>
+<noscript>Aktifkan JavaScript untuk menggunakan demo ini. / Enable JavaScript to use this demo.</noscript>
 <section class="cta-band">
-  <h2>Bawa calon lokasi Anda — atau laporan penjualan kedai Anda.</h2>
-  <p>Diskusi awal 30 menit, tanpa biaya. Jika kami bukan pihak yang tepat untuk membantu, kami katakan sejak awal.</p>
-  <a class="btn-p" href="https://qcoid.com/#kontak">Hubungi konsultan</a>
+  <h2 data-id="Bawa calon lokasi Anda — atau laporan penjualan kedai Anda." data-en="Bring your prospective address — or your shop's sales report.">Bawa calon lokasi Anda — atau laporan penjualan kedai Anda.</h2>
+  <p data-id="Diskusi awal 30 menit, tanpa biaya. Jika kami bukan pihak yang tepat untuk membantu, kami katakan sejak awal." data-en="A free 30-minute intro call. If we're not the right partner, we'll say so upfront.">Diskusi awal 30 menit, tanpa biaya. Jika kami bukan pihak yang tepat untuk membantu, kami katakan sejak awal.</p>
+  <a class="btn-p" href="https://qcoid.com/#kontak" data-id="Hubungi konsultan" data-en="Talk to the consultant">Hubungi konsultan</a>
   <a class="btn-g" href="mailto:info@qcoid.com">info@qcoid.com</a>
 </section>
 </main>
 <footer><div>Q.co Ecosystem · Depok, Jawa Barat, Indonesia</div></footer>
 <script>
+let currentLang = localStorage.getItem('qco-lang') || 'id';
+const tr = (id,en)=>currentLang==='id'?id:en;
 const locations = [{"name": "Curug", "district": "Bojongsari", "lat": -6.394372, "lon": 106.732827}, {"name": "Sawangan", "district": "Sawangan", "lat": -6.397227, "lon": 106.755562}, {"name": "Cinere", "district": "Cinere", "lat": -6.336089, "lon": 106.781427}];
-const concepts = [
+const concepts = {
+id:[
   ['Specialty Purist','Peminat kopi dan pelanggan yang ingin mencoba biji baru','Seduhan manual dan espresso dengan pilihan biji yang berganti',28000,35],
   ['Vibes & Estetika','Pengunjung yang mencari suasana dan tempat berkumpul','Minuman khas dan pastry yang mudah dipesan bersama',27000,38],
   ['Comfort & Working','Mahasiswa, pekerja lepas, dan pengunjung yang bekerja dari kedai','Meja kerja nyaman dengan paket kopi dan makan siang',24000,34],
   ['Third Place & Komunitas','Warga sekitar dan komunitas yang ingin punya tempat bertemu rutin','Kopi susu, minuman nonkopi, dan camilan untuk berbagi',25000,35],
   ['Food-Led','Keluarga dan kelompok yang datang untuk makan bersama','Mulai dari menu makan siang dengan minuman sebagai pelengkap',36000,42],
   ['Quick & Grab-and-Go','Komuter dan pelanggan yang mengutamakan layanan cepat','Konter pesan-ambil dengan pilihan kopi dan camilan yang ringkas',21000,32]
-];
-const categories = ['Minuman kopi','Minuman nonkopi','Snack','Makanan berat'];
+],
+en:[
+  ['Specialty Purist','coffee enthusiasts and customers curious to try new beans','Manual brews and espresso with a rotating bean selection',28000,35],
+  ['Vibes & Aesthetics','visitors looking for atmosphere and a place to hang out','Signature drinks and pastries that are easy to order together',27000,38],
+  ['Comfort & Working','students, freelancers, and visitors working from the shop','Comfortable work tables with coffee and lunch bundles',24000,34],
+  ['Third Place & Community','local residents and communities looking for a regular meeting spot','Milk coffee, non-coffee drinks, and snacks for sharing',25000,35],
+  ['Food-Led','families and groups coming to eat together','Starting from a lunch menu with drinks as a complement',36000,42],
+  ['Quick & Grab-and-Go','commuters and customers who prioritise fast service','An order-and-go counter with a concise coffee and snack selection',21000,32]
+]};
+const categories = {id:['Minuman kopi','Minuman nonkopi','Snack','Makanan berat'],en:['Coffee drinks','Non-coffee drinks','Snacks','Main dishes']};
 const templates = [
  ['Es kopi susu',0,23000,8100],['Americano',0,19000,5300],
  ['Matcha latte',1,26000,9800],['Teh buah',1,19000,5900],
@@ -222,22 +276,34 @@ const templates = [
  ['Rice bowl ayam',3,32000,14500],['Nasi goreng',3,30000,13000]
 ];
 const formats = {kios:[32,7,5,8,5,4,2,28,65],ruko:[52,18,21,16,11,7,5,28,115],luar:[43,13,15,11,8,6,4,28,85]};
-const targetTypes = [
+const targetTypes = {
+id:[
  ['Warga sekitar','Bertemu tetangga, kumpul keluarga, dan pesan camilan untuk berbagi.'],
  ['Mahasiswa & pekerja lepas','Cari tempat belajar, bekerja, atau rapat kecil.'],
  ['Pekerja & komuter','Cari kopi cepat dibawa atau tempat makan saat istirahat.'],
  ['Peminat kopi','Datang untuk mencoba biji dan cara seduh baru.']
-];
+],
+en:[
+ ['Local residents','Meeting neighbours, family gatherings, and ordering snacks to share.'],
+ ['Students & freelancers','Looking for a place to study, work, or hold small meetings.'],
+ ['Workers & commuters','Looking for quick takeaway coffee or a lunch spot on breaks.'],
+ ['Coffee enthusiasts','Coming to try new beans and brewing methods.']
+]};
 const byId = id => document.getElementById(id);
 const area=byId('area'), concept=byId('concept'), format=byId('format'), radius=byId('radius'), result=byId('result');
-const number = value => new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(value);
-const money = value => (value<0?'−':'')+'Rp'+number(Math.abs(value));
-const percentage = value => new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(value)+'%';
+const number = value => new Intl.NumberFormat(currentLang==='id'?'id-ID':'en-US',{maximumFractionDigits:0}).format(value);
+const money = value => (value<0?'\u2212':'')+'Rp'+number(Math.abs(value));
+const percentage = value => new Intl.NumberFormat(currentLang==='id'?'id-ID':'en-US',{maximumFractionDigits:1}).format(value)+'%';
 const initialSelections = new Map();
 let section='summary';
 locations.forEach((item,index)=>area.add(new Option(item.name,index)));
-concepts.forEach((item,index)=>concept.add(new Option(item[0],index)));
-concept.value=3;
+function fillConcepts(){
+ const sel=concept.value;
+ concept.innerHTML='';
+ concepts[currentLang].forEach((item,index)=>concept.add(new Option(item[0],index)));
+ concept.value = sel==='' ? '3' : sel;
+}
+fillConcepts();
 
 function state(){
  const key=[area.value,concept.value,format.value,radius.value].join('/');
@@ -245,9 +311,9 @@ function state(){
  const competitors=Array.from({length:24},(_,index)=>{
    const angle=index*2.39996+areaIndex, distance=.27+index*(.115+areaIndex*.016);
    const items=templates.filter((_,i)=>(index+i+areaIndex)%4!==0).map(([name,group,price])=>[name,group,price+1000*((index+group+areaIndex)%7-3)]);
-   return {name:'Kedai contoh '+(index+1),distance,east:distance*Math.cos(angle),north:distance*Math.sin(angle),items};
+   return {name:tr('Kedai contoh ','Sample outlet ')+(index+1),distance,east:distance*Math.cos(angle),north:distance*Math.sin(angle),items};
  }).filter(outlet=>outlet.distance<=limit);
- const targets=targetTypes.map(([name,reason],index)=>{
+ const targets=targetTypes[currentLang].map(([name,reason],index)=>{
    const basis=[[270,130,185,48],[215,260,210,64],[240,155,275,90]][areaIndex][index];
    const population=Math.round(basis*Math.pow(limit,1.35));
    return {name,reason,population,visits:Math.round(population*[1.7,1.8,1.5,1.3][index])};
@@ -270,33 +336,33 @@ function menuMetrics(menu){
 
 function render(){
  const model=state(), {location,limit,competitors,targets,menu,cash}=model;
- const [conceptName,segment,strategy]=concepts[concept.value];
+ const [conceptName,segment,strategy]=concepts[currentLang][concept.value];
  const mix=menuMetrics(menu);
  const visits=targets.reduce((sum,target)=>sum+target.visits,0);
  byId('place').textContent=location.name+', '+location.district+' · '+location.lat+', '+location.lon;
  byId('maps').href='https://www.google.com/maps?q='+location.lat+','+location.lon;
  if(section==='summary'){
    result.innerHTML=`<div class="cards">
-     <article class="card"><h3>Ukuran Pasar (TAM &amp; SAM)</h3><div class="big">${mix?money(visits*mix.price):'Menu belum aktif'}</div><p>Pasar terjangkau (SAM) per bulan dari ${number(visits)} kunjungan simulasi dalam radius ${limit} km.</p><p>Pasar acuan pada radius demo maksimum 3 km (TAM) sekitar <strong>${mix?money(Math.round(visits*(3/limit)**1.35)*mix.price):'—'}</strong> per bulan.</p></article>
-     <article class="card"><h3>Target Segmen Utama</h3><p>Dalam skenario lokasi ini, <strong>${targets[0].name}</strong> punya perkiraan kunjungan tertinggi.</p><p>Konsep ${conceptName} menyasar ${segment.toLowerCase()}.</p></article>
-     <article class="card"><h3>Strategi &amp; Konsep Gerai</h3><p>${strategy}.</p><p>Ada ${competitors.length} pesaing contoh dalam cakupan. Bandingkan harga per kategori sebelum mengatur harga dan porsi penjualan di tab Menu &amp; COGS.</p></article>
-     </div><div class="block spaced"><h2>Siapa yang bisa dijangkau?</h2><div class="table"><table><thead><tr><th>Segmen</th><th>Orang/bulan</th><th>Kunjungan/bulan</th><th>Alasan datang</th></tr></thead><tbody>${targets.map(t=>`<tr><th scope="row">${t.name}</th><td>${number(t.population)}</td><td>${number(t.visits)}</td><td>${t.reason}</td></tr>`).join('')}</tbody></table></div></div>`;
+     <article class="card"><h3>${tr('Ukuran Pasar (TAM & SAM)','Market Size (TAM & SAM)')}</h3><div class="big">${mix?money(visits*mix.price):tr('Menu belum aktif','No active menu items')}</div><p>${tr('Pasar terjangkau (SAM) per bulan dari '+number(visits)+' kunjungan simulasi dalam radius '+limit+' km.','Reachable market (SAM) per month from '+number(visits)+' simulated visits within a '+limit+' km radius.')}</p><p>${tr('Pasar acuan pada radius demo maksimum 3 km (TAM) sekitar ','Reference market at the maximum 3 km demo radius (TAM) is about ')}<strong>${mix?money(Math.round(visits*(3/limit)**1.35)*mix.price):'\u2014'}</strong> ${tr('per bulan.','per month.')}</p></article>
+     <article class="card"><h3>${tr('Target Segmen Utama','Primary Target Segment')}</h3><p>${tr('Dalam skenario lokasi ini, ','In this location scenario, ')}<strong>${targets[0].name}</strong>${tr(' punya perkiraan kunjungan tertinggi.',' has the highest estimated visits.')}</p><p>${tr('Konsep ','The ')}${conceptName}${tr(' menyasar ',' concept targets ')}${segment.toLowerCase()}.</p></article>
+     <article class="card"><h3>${tr('Strategi & Konsep Gerai','Strategy & Outlet Concept')}</h3><p>${strategy}.</p><p>${tr('Ada '+competitors.length+' pesaing contoh dalam cakupan. Bandingkan harga per kategori sebelum mengatur harga dan porsi penjualan di tab Menu & COGS.','There are '+competitors.length+' sample competitors in range. Compare per-category prices before setting prices and the sales mix in the Menu & COGS tab.')}</p></article>
+     </div><div class="block spaced"><h2>${tr('Siapa yang bisa dijangkau?','Who can you reach?')}</h2><div class="table"><table><thead><tr><th>${tr('Segmen','Segment')}</th><th>${tr('Orang/bulan','People/month')}</th><th>${tr('Kunjungan/bulan','Visits/month')}</th><th>${tr('Alasan datang','Reason to visit')}</th></tr></thead><tbody>${targets.map(t=>`<tr><th scope="row">${t.name}</th><td>${number(t.population)}</td><td>${number(t.visits)}</td><td>${t.reason}</td></tr>`).join('')}</tbody></table></div></div>`;
  }else if(section==='competitors'){
    const markers=competitors.map(o=>`<span class="pin" style="left:${50+o.east/limit*44}%;top:${50-o.north/limit*44}%"></span>`).join('');
-   const prices=categories.map((category,index)=>{
+   const prices=categories[currentLang].map((category,index)=>{
      const records=competitors.flatMap(o=>o.items.filter(item=>item[1]===index));
      const average=records.reduce((sum,item)=>sum+item[2],0)/records.length;
-     return `<tr><th scope="row">${category}</th><td>${records.length?money(average):'—'}</td><td>${records.length}</td></tr>`;
+     return `<tr><th scope="row">${category}</th><td>${records.length?money(average):'\u2014'}</td><td>${records.length}</td></tr>`;
    }).join('');
-   result.innerHTML=`<div class="block"><h2>Kompetitor dalam radius ${limit} km</h2><p>${competitors.length} kedai contoh masuk cakupan.</p><div class="fence" role="img" aria-label="Diagram radius ${limit} km dengan ${competitors.length} kedai contoh"><span class="pin center"></span>${markers}</div><p class="muted">Titik besar adalah lokasi pilihan. Titik kecil menunjukkan posisi relatif kedai simulasi. Utara di atas.</p>
-     <div class="table"><table><thead><tr><th>Grup menu</th><th>Rata-rata harga per menu</th><th>Jumlah harga contoh</th></tr></thead><tbody>${prices}</tbody></table></div>
-     <div class="table"><table><thead><tr><th>Kedai contoh</th><th>Jarak</th><th>${competitors.length>10?'Menu & harga':'Grup menu'}</th></tr></thead><tbody>${competitors.map(o=>`<tr><th scope="row">${o.name}</th><td>${o.distance.toFixed(2)} km</td><td>${competitors.length>10?o.items.map(([name,,price])=>name+' '+money(price)).join(' · '):[...new Set(o.items.map(item=>categories[item[1]]))].join(' · ')}</td></tr>`).join('')}</tbody></table></div></div>`;
+   result.innerHTML=`<div class="block"><h2>${tr('Kompetitor dalam radius ','Competitors within ')}${limit} km</h2><p>${competitors.length} ${tr('kedai contoh masuk cakupan.','sample outlets in range.')}</p><div class="fence" role="img" aria-label="${tr('Diagram radius '+limit+' km dengan '+competitors.length+' kedai contoh','Diagram of a '+limit+' km radius with '+competitors.length+' sample outlets')}"><span class="pin center"></span>${markers}</div><p class="muted">${tr('Titik besar adalah lokasi pilihan. Titik kecil menunjukkan posisi relatif kedai simulasi. Utara di atas.','The large dot is the chosen location. Small dots show the relative positions of simulated outlets. North is up.')}</p>
+     <div class="table"><table><thead><tr><th>${tr('Grup menu','Menu group')}</th><th>${tr('Rata-rata harga per menu','Avg. price per item')}</th><th>${tr('Jumlah harga contoh','Sample price count')}</th></tr></thead><tbody>${prices}</tbody></table></div>
+     <div class="table"><table><thead><tr><th>${tr('Kedai contoh','Sample outlet')}</th><th>${tr('Jarak','Distance')}</th><th>${competitors.length>10?tr('Menu & harga','Menu & prices'):tr('Grup menu','Menu groups')}</th></tr></thead><tbody>${competitors.map(o=>`<tr><th scope="row">${o.name}</th><td>${o.distance.toFixed(2)} km</td><td>${competitors.length>10?o.items.map(([name,,price])=>name+' '+money(price)).join(' · '):[...new Set(o.items.map(item=>categories[currentLang][item[1]]))].join(' · ')}</td></tr>`).join('')}</tbody></table></div></div>`;
  }else if(section==='menu'){
-   result.innerHTML=`<div class="block"><h2>Menu &amp; COGS</h2><p>Ubah harga jual, biaya per porsi, atau bobot penjualan. Isi bobot 0 untuk mengeluarkan menu dari proyeksi.</p><p id="menuMetrics"></p><div class="table"><table><thead><tr><th>Menu</th><th>Grup</th><th>Harga jual (Rp)</th><th>COGS per porsi (Rp)</th><th>Bobot penjualan</th><th>Margin kotor</th></tr></thead><tbody>${menu.map((item,index)=>`<tr><th scope="row">${item.name}</th><td>${categories[item.group]}</td>${['price','cost','weight'].map((key,i)=>`<td><input aria-label="${item.name} ${['harga jual','COGS','bobot'][i]}" type="number" min="${key==='price'?1:0}" value="${item[key]}" data-field="${key}" data-menu="${index}"></td>`).join('')}<td id="margin-${index}"></td></tr>`).join('')}</tbody></table></div></div>`;
+   result.innerHTML=`<div class="block"><h2>Menu &amp; COGS</h2><p>${tr('Ubah harga jual, biaya per porsi, atau bobot penjualan. Isi bobot 0 untuk mengeluarkan menu dari proyeksi.','Adjust the selling price, cost per portion, or sales weight. Set the weight to 0 to remove an item from the projection.')}</p><p id="menuMetrics"></p><div class="table"><table><thead><tr><th>Menu</th><th>${tr('Grup','Group')}</th><th>${tr('Harga jual (Rp)','Selling price (Rp)')}</th><th>${tr('COGS per porsi (Rp)','COGS per portion (Rp)')}</th><th>${tr('Bobot penjualan','Sales weight')}</th><th>${tr('Margin kotor','Gross margin')}</th></tr></thead><tbody>${menu.map((item,index)=>`<tr><th scope="row">${item.name}</th><td>${categories[currentLang][item.group]}</td>${['price','cost','weight'].map((key,i)=>`<td><input aria-label="${item.name} ${[tr('harga jual','selling price'),'COGS',tr('bobot','weight')][i]}" type="number" min="${key==='price'?1:0}" value="${item[key]}" data-field="${key}" data-menu="${index}"></td>`).join('')}<td id="margin-${index}"></td></tr>`).join('')}</tbody></table></div></div>`;
    showMenu(menu);
  }else{
-   const fields=[['equipment','Peralatan (Rp)'],['build','Renovasi & instalasi (Rp)'],['furniture','Furnitur (Rp)'],['stock','Stok awal (Rp)'],['other','Modal awal lain (Rp)'],['staff','Gaji per bulan (Rp)'],['rent','Sewa & biaya tetap lain per bulan (Rp)'],['days','Hari buka per bulan',1,31],['capacity','Kapasitas transaksi per hari',1],['variable','Biaya variabel lain (%)',0,100],['ramp','Penjualan bulan pertama (% dari acuan)',0,100],['growth','Pertumbuhan transaksi bulanan (%)',0,100],['target','Target balik modal (bulan)',1,12]];
-   result.innerHTML=`<div class="block"><h2>Modal &amp; proyeksi kas</h2><p>Acuan transaksi mengikuti jangkauan dan jumlah pesaing contoh. Nilai per struk dan COGS mengikuti komposisi menu, dengan asumsi satu porsi per struk.</p><div class="assumptions">${fields.map(([key,label,min=0,max])=>`<label>${label}<input type="number" min="${min}" ${max===undefined?'':'max="'+max+'"'} value="${cash[key]}" data-cash="${key}"></label>`).join('')}</div>
+   const fields=[['equipment',tr('Peralatan (Rp)','Equipment (Rp)')],['build',tr('Renovasi & instalasi (Rp)','Renovation & fit-out (Rp)')],['furniture',tr('Furnitur (Rp)','Furniture (Rp)')],['stock',tr('Stok awal (Rp)','Opening stock (Rp)')],['other',tr('Modal awal lain (Rp)','Other startup costs (Rp)')],['staff',tr('Gaji per bulan (Rp)','Monthly wages (Rp)')],['rent',tr('Sewa & biaya tetap lain per bulan (Rp)','Rent & other fixed costs per month (Rp)')],['days',tr('Hari buka per bulan','Open days per month'),1,31],['capacity',tr('Kapasitas transaksi per hari','Transaction capacity per day'),1],['variable',tr('Biaya variabel lain (%)','Other variable costs (%)'),0,100],['ramp',tr('Penjualan bulan pertama (% dari acuan)','First-month sales (% of baseline)'),0,100],['growth',tr('Pertumbuhan transaksi bulanan (%)','Monthly transaction growth (%)'),0,100],['target',tr('Target balik modal (bulan)','Payback target (months)'),1,12]];
+   result.innerHTML=`<div class="block"><h2>${tr('Modal & proyeksi kas','Capital & cash forecast')}</h2><p>${tr('Acuan transaksi mengikuti jangkauan dan jumlah pesaing contoh. Nilai per struk dan COGS mengikuti komposisi menu, dengan asumsi satu porsi per struk.','The transaction baseline follows reach and the sample competitor count. Per-order value and COGS follow the menu mix, assuming one portion per order.')}</p><div class="assumptions">${fields.map(([key,label,min=0,max])=>`<label>${label}<input type="number" min="${min}" ${max===undefined?'':'max="'+max+'"'} value="${cash[key]}" data-cash="${key}"></label>`).join('')}</div>
    <div id="forecast" class="spaced"></div></div>`;
    showForecast(model);
  }
@@ -304,13 +370,13 @@ function render(){
 
 function showMenu(menu){
  const mix=menuMetrics(menu);
- byId('menuMetrics').textContent=mix?'COGS tertimbang '+percentage(100*mix.cost/mix.price)+' · Harga jual rata-rata '+money(mix.price)+' per porsi.':'Aktifkan setidaknya satu menu untuk menghitung proyeksi.';
+ byId('menuMetrics').textContent=mix?tr('COGS tertimbang ','Weighted COGS ')+percentage(100*mix.cost/mix.price)+tr(' · Harga jual rata-rata ',' · Average selling price ')+money(mix.price)+tr(' per porsi.',' per portion.'):tr('Aktifkan setidaknya satu menu untuk menghitung proyeksi.','Enable at least one menu item to compute projections.');
  menu.forEach((item,index)=>byId('margin-'+index).textContent=percentage(100*(1-item.cost/item.price)));
 }
 
 function showForecast({cash,menu,competitors,targets}){
  const mix=menuMetrics(menu), output=byId('forecast');
- if(!mix){output.textContent='Aktifkan setidaknya satu menu di tab Menu & COGS.';return;}
+ if(!mix){output.textContent=tr('Aktifkan setidaknya satu menu di tab Menu & COGS.','Enable at least one menu item in the Menu & COGS tab.');return;}
  const investment=cash.equipment+cash.build+cash.furniture+cash.stock+cash.other;
  const fixed=cash.staff+cash.rent;
  const demand=Math.round(targets.reduce((sum,t)=>sum+t.visits,0)/(1+competitors.length*.085));
@@ -327,17 +393,17 @@ function showForecast({cash,menu,competitors,targets}){
  }
  const gap=Math.max(0,-rows[cash.target-1][5]);
  const requiredDaily=contribution>0?Math.ceil((fixed+investment/cash.target)/(contribution*cash.days)):null;
- let strategy='Target tercapai pada skenario ini. Pantau transaksi harian dan margin menu agar kas tetap sesuai proyeksi.';
+ let strategy=tr('Target tercapai pada skenario ini. Pantau transaksi harian dan margin menu agar kas tetap sesuai proyeksi.','The target is met in this scenario. Monitor daily transactions and menu margins to keep cash on track.');
  if(gap>0){
   const extra=contribution>0?Math.ceil(gap/(contribution*cash.target*cash.days)):null;
-  strategy=extra===null?'Perbaiki margin per struk dulu dengan meninjau harga jual, biaya bahan, dan biaya variabel. Tambahan pesanan belum membantu karena tiap pesanan tidak menutup biaya variabelnya.':
-    `Butuh sekitar ${number(extra)} transaksi tambahan per hari secara rata-rata sampai bulan ${cash.target}. Uji paket kopi + snack untuk menaikkan belanja per struk dan arahkan penawaran ke ${targets[0].name.toLowerCase()}.`;
-  if(requiredDaily>cash.capacity)strategy+=' Dengan kapasitas sekarang, target membutuhkan margin lebih tinggi, pengurangan biaya, atau waktu balik modal lebih panjang.';
-  if(targetOrders>0)strategy+=' Jika volume tetap, kebutuhan tambahan margin rata-rata sekitar '+money(gap/targetOrders)+' per struk.';
+  strategy=extra===null?tr('Perbaiki margin per struk dulu dengan meninjau harga jual, biaya bahan, dan biaya variabel. Tambahan pesanan belum membantu karena tiap pesanan tidak menutup biaya variabelnya.','Fix the per-order margin first by reviewing pricing, ingredient costs, and variable costs. Extra orders will not help yet because each order fails to cover its variable cost.'):
+    tr('Butuh sekitar '+number(extra)+' transaksi tambahan per hari secara rata-rata sampai bulan '+cash.target+'. Uji paket kopi + snack untuk menaikkan belanja per struk dan arahkan penawaran ke '+targets[0].name.toLowerCase()+'.','About '+number(extra)+' extra transactions per day on average are needed until month '+cash.target+'. Test a coffee + snack bundle to lift spend per order and aim offers at '+targets[0].name.toLowerCase()+'.');
+  if(requiredDaily>cash.capacity)strategy+=tr(' Dengan kapasitas sekarang, target membutuhkan margin lebih tinggi, pengurangan biaya, atau waktu balik modal lebih panjang.',' With current capacity, the target requires a higher margin, lower costs, or a longer payback period.');
+  if(targetOrders>0)strategy+=tr(' Jika volume tetap, kebutuhan tambahan margin rata-rata sekitar '+money(gap/targetOrders)+' per struk.',' If volume stays flat, the average extra margin needed is about '+money(gap/targetOrders)+' per order.');
  }
- output.innerHTML=`<div class="cards"><article class="card"><h3>Modal awal</h3><p class="big">${money(investment)}</p><p>Termasuk stok awal ${money(cash.stock)}.</p></article><article class="card"><h3>Balik modal</h3><p class="big">${payback?'Bulan '+payback:'Lewat 12 bulan'}</p><p>Target bulan ${cash.target} · ${gap?'Kekurangan '+money(gap):'tercapai'}</p></article><article class="card"><h3>Target transaksi</h3><p class="big">${requiredDaily===null?'Margin belum positif':number(requiredDaily)+' struk/hari'}</p><p>Rata-rata untuk menutup biaya dan modal pada bulan ${cash.target}. Kapasitas ${cash.capacity} struk/hari.</p></article></div>
- <div class="block spaced"><h3>Strategi mengejar target</h3><p>${strategy}</p><p class="muted">Acuan ${number(demand)} transaksi/bulan setelah penyesuaian jumlah pesaing. Margin per struk setelah biaya variabel ${money(contribution)}.</p></div>
- <div class="table"><table><thead><tr><th>Bulan</th><th>Transaksi</th><th>Omzet</th><th>COGS</th><th>Kas operasional</th><th>Kas setelah modal awal</th></tr></thead><tbody>${rows.map(([month,orders,...amounts])=>`<tr><th scope="row">${month}</th><td>${number(orders)}</td>${amounts.map(value=>'<td>'+money(value)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+ output.innerHTML=`<div class="cards"><article class="card"><h3>${tr('Modal awal','Startup capital')}</h3><p class="big">${money(investment)}</p><p>${tr('Termasuk stok awal','Includes opening stock')} ${money(cash.stock)}.</p></article><article class="card"><h3>${tr('Balik modal','Payback')}</h3><p class="big">${payback?tr('Bulan ','Month ')+payback:tr('Lewat 12 bulan','Beyond 12 months')}</p><p>${tr('Target bulan','Target month')} ${cash.target} · ${gap?tr('Kekurangan','Shortfall')+' '+money(gap):tr('tercapai','met')}</p></article><article class="card"><h3>${tr('Target transaksi','Target transactions')}</h3><p class="big">${requiredDaily===null?tr('Margin belum positif','Margin not yet positive'):number(requiredDaily)+tr(' struk/hari',' orders/day')}</p><p>${tr('Rata-rata untuk menutup biaya dan modal pada bulan','Average needed to cover costs and capital by month')} ${cash.target}. ${tr('Kapasitas','Capacity')} ${cash.capacity} ${tr('struk/hari.','orders/day.')}</p></article></div>
+ <div class="block spaced"><h3>${tr('Strategi mengejar target','Strategy to hit the target')}</h3><p>${strategy}</p><p class="muted">${tr('Acuan','Baseline')} ${number(demand)} ${tr('transaksi/bulan setelah penyesuaian jumlah pesaing. Margin per struk setelah biaya variabel','transactions/month after competitor adjustment. Margin per order after variable costs')} ${money(contribution)}.</p></div>
+ <div class="table"><table><thead><tr><th>${tr('Bulan','Month')}</th><th>${tr('Transaksi','Transactions')}</th><th>${tr('Omzet','Revenue')}</th><th>COGS</th><th>${tr('Kas operasional','Operating cash')}</th><th>${tr('Kas setelah modal awal','Cash after startup capital')}</th></tr></thead><tbody>${rows.map(([month,orders,...amounts])=>`<tr><th scope="row">${month}</th><td>${number(orders)}</td>${amounts.map(value=>'<td>'+money(value)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 [area,concept,format,radius].forEach(input=>input.addEventListener('change',render));
@@ -345,7 +411,7 @@ result.addEventListener('input',event=>{
  const input=event.target;
  if(input.type!=='number')return;
  if(!input.validity.valid||!Number.isFinite(input.valueAsNumber)){
-   byId(section==='menu'?'menuMetrics':'forecast').textContent='Isi angka sesuai batas kolom untuk memperbarui hasil.';
+   byId(section==='menu'?'menuMetrics':'forecast').textContent=tr('Isi angka sesuai batas kolom untuk memperbarui hasil.','Enter a number within the field limits to update the result.');
    return;
  }
  const model=state();
@@ -362,6 +428,26 @@ document.querySelectorAll('.tabs button').forEach(button=>button.addEventListene
  document.querySelectorAll('.tabs button').forEach(item=>item.setAttribute('aria-pressed',item===button));
  render();
 }));
-render();
+
+function applyLang(lang){
+ currentLang=lang;
+ localStorage.setItem('qco-lang',lang);
+ document.querySelectorAll('[data-id][data-en]').forEach(el=>{
+   el.textContent=el.getAttribute('data-'+lang);
+ });
+ document.querySelectorAll('#lang-id, #lang-id-m').forEach(el=>el.classList.toggle('active',lang==='id'));
+ document.querySelectorAll('#lang-en, #lang-en-m').forEach(el=>el.classList.toggle('active',lang==='en'));
+ document.documentElement.lang=lang;
+ document.title=tr('#Qshop Consultant — Konsultan Kedai Kopi · Q.co','#Qshop Consultant — Coffee Shop Consultant · Q.co');
+ fillConcepts();
+ render();
+}
+function toggleMobile(){
+ document.getElementById('mobileMenu').classList.toggle('active');
+}
+function toggleLang(){
+ applyLang(currentLang==='id'?'en':'id');
+}
+applyLang(currentLang);
 </script>
 </html>
